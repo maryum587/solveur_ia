@@ -1,268 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mochi's Puzzle Garden</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<header class="entete">
-  <div>
-    <h1>Mochi's Puzzle Garden</h1>
-    <p class="sous-titre">A calm AI companion that solves puzzles with search. Watch it think, one step at a time.</p>
-  </div>
-  <div class="compagnon" id="compagnon" data-humeur="calme">
-    <svg viewBox="0 0 80 80" class="mochi-svg" aria-hidden="true">
-      <path d="M40 22 V14" stroke="#7E9A7B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-      <path d="M40 15 C40 8 45 5 52 5 C52 12 47 16 40 15Z" fill="#A9BCA4"/>
-      <ellipse cx="40" cy="50" rx="30" ry="26" fill="#EBD3D4"/>
-      <ellipse cx="21" cy="55" rx="5" ry="3.2" fill="#D9B0B2" opacity=".75"/>
-      <ellipse cx="59" cy="55" rx="5" ry="3.2" fill="#D9B0B2" opacity=".75"/>
-      <g class="yeux" fill="#4A4444"><circle cx="30" cy="47" r="3.3"/><circle cx="50" cy="47" r="3.3"/></g>
-      <path class="bouche bouche-calme" d="M35 56 Q40 59 45 56" fill="none" stroke="#4A4444" stroke-width="2" stroke-linecap="round"/>
-      <path class="bouche bouche-heureux" d="M33 54 Q40 64 47 54" fill="none" stroke="#4A4444" stroke-width="2" stroke-linecap="round"/>
-      <circle class="bouche bouche-pense" cx="40" cy="57" r="2.4" fill="#4A4444"/>
-      <path class="bouche bouche-oups" d="M35 59 Q40 54 45 59" fill="none" stroke="#4A4444" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <p class="bulle pixel" id="bulle" aria-live="polite">Hi! Pick a puzzle and press Solve.</p>
-  </div>
-</header>
-
-<nav class="onglets" aria-label="Sections">
-  <button class="onglet actif" data-onglet="taquin">Sliding puzzle</button>
-  <button class="onglet" data-onglet="sudoku">Sudoku</button>
-  <button class="onglet" data-onglet="labyrinthe">Dynamic maze</button>
-  <button class="onglet" data-onglet="comparaison">Compare and theory</button>
-</nav>
-
-<main>
-
-  <!-- ===================== TAQUIN ===================== -->
-  <section class="panneau actif" id="onglet-taquin">
-    <div class="scene">
-      <div class="carte">
-        <div class="bandeau">
-          <span class="badge pixel" id="tq-badge-resoluble">Checking...</span>
-          <span class="badge pixel" id="tq-badge-action">Ready</span>
-        </div>
-        <div class="plateau" id="tq-plateau"></div>
-        <p class="info-fgh pixel" id="tq-fgh">&nbsp;</p>
-        <div id="tq-controles"></div>
-      </div>
-
-      <div class="colonne">
-        <div class="carte">
-          <h2>Board</h2>
-          <div class="groupe">
-            <button class="choix actif" data-taille="3">8-Puzzle (3x3)</button>
-            <button class="choix" data-taille="4">15-Puzzle (4x4)</button>
-          </div>
-          <div class="rangee">
-            <label for="tq-difficulte">Shuffle level</label>
-            <select id="tq-difficulte">
-              <option value="easy">Easy</option>
-              <option value="medium" selected>Medium</option>
-              <option value="hard">Hard</option>
-            </select>
-          </div>
-          <div class="rangee">
-            <button id="tq-melanger">Shuffle</button>
-            <button id="tq-reset" class="secondaire">Reset to goal</button>
-          </div>
-          <div class="rangee">
-            <input id="tq-perso" type="text" placeholder="Custom: 1 2 3 4 5 6 7 8 0" aria-label="Custom board">
-            <button id="tq-appliquer" class="secondaire">Apply</button>
-          </div>
-          <p class="aide">Tip: click a tile next to the gap to move it yourself. Type numbers row by row, 0 is the gap.</p>
-        </div>
-
-        <div class="carte">
-          <h2>Algorithm</h2>
-          <div class="rangee">
-            <select id="tq-algo" aria-label="Algorithm">
-              <option value="astar_manhattan">A* with Manhattan distance</option>
-              <option value="astar_euclid">A* with Euclidean distance</option>
-              <option value="bfs">BFS (uninformed)</option>
-            </select>
-            <button id="tq-resoudre">Solve</button>
-          </div>
-          <div class="metriques" id="tq-metriques"></div>
-        </div>
-      </div>
+  <header class="entete">
+    <div>
+      <h1>Mochi's Puzzle Garden</h1>
+      <p class="sous-titre">A calm AI companion that solves puzzles with search. Watch it think, one step at a time.</p>
     </div>
-  </section>
+    <div class="compagnon" id="compagnon" data-humeur="calme">
+      <svg viewBox="0 0 80 80" class="mochi-svg" aria-hidden="true">
+        <path d="M40 22 V14" stroke="#7E9A7B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M40 15 C40 8 45 5 52 5 C52 12 47 16 40 15Z" fill="#A9BCA4" />
+        <ellipse cx="40" cy="50" rx="30" ry="26" fill="#EBD3D4" />
+        <ellipse cx="21" cy="55" rx="5" ry="3.2" fill="#D9B0B2" opacity=".75" />
+        <ellipse cx="59" cy="55" rx="5" ry="3.2" fill="#D9B0B2" opacity=".75" />
+        <g class="yeux" fill="#4A4444">
+          <circle cx="30" cy="47" r="3.3" />
+          <circle cx="50" cy="47" r="3.3" />
+        </g>
+        <path class="bouche bouche-calme" d="M35 56 Q40 59 45 56" fill="none" stroke="#4A4444" stroke-width="2"
+          stroke-linecap="round" />
+        <path class="bouche bouche-heureux" d="M33 54 Q40 64 47 54" fill="none" stroke="#4A4444" stroke-width="2"
+          stroke-linecap="round" />
+        <circle class="bouche bouche-pense" cx="40" cy="57" r="2.4" fill="#4A4444" />
+        <path class="bouche bouche-oups" d="M35 59 Q40 54 45 59" fill="none" stroke="#4A4444" stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+      <p class="bulle pixel" id="bulle" aria-live="polite">Hi! Pick a puzzle and press Solve.</p>
+    </div>
+  </header>
 
-  <!-- ===================== SUDOKU ===================== -->
-  <section class="panneau" id="onglet-sudoku">
-    <div class="scene">
-      <div class="carte">
-        <div class="bandeau">
-          <span class="badge pixel" id="su-badge-statut">Ready</span>
-          <span class="badge pixel" id="su-badge-action">Backtracking + MRV</span>
-        </div>
-        <div class="sudoku" id="su-grille"></div>
-        <div id="su-controles"></div>
-      </div>
+  <nav class="onglets" aria-label="Sections">
+    <button class="onglet actif" data-onglet="taquin">Sliding puzzle</button>
+    <button class="onglet" data-onglet="sudoku">Sudoku</button>
+    <button class="onglet" data-onglet="labyrinthe">Dynamic maze</button>
+    <button class="onglet" data-onglet="comparaison">Compare and theory</button>
+  </nav>
 
-      <div class="colonne">
+  <main>
+
+    <!-- ===================== TAQUIN ===================== -->
+    <section class="panneau actif" id="onglet-taquin">
+      <div class="scene">
         <div class="carte">
-          <h2>Grid</h2>
-          <div class="rangee">
-            <select id="su-exemple" aria-label="Example grid">
-              <option value="easy">Easy example</option>
-              <option value="medium">Medium example</option>
-              <option value="hard">Hard example</option>
-            </select>
-            <button id="su-charger" class="secondaire">Load</button>
-            <button id="su-vider" class="secondaire">Clear</button>
+          <div class="bandeau">
+            <span class="badge pixel" id="tq-badge-resoluble">Checking...</span>
+            <span class="badge pixel" id="tq-badge-action">Ready</span>
           </div>
-          <p class="aide">Or type your own digits (1 to 9) straight into the grid.</p>
+          <div class="plateau" id="tq-plateau"></div>
+          <p class="info-fgh pixel" id="tq-fgh">&nbsp;</p>
+          <div id="tq-controles"></div>
         </div>
-        <div class="carte">
-          <h2>Strategy</h2>
-          <label class="case-a-cocher"><input type="checkbox" id="su-mrv" checked> Use the MRV heuristic (most constrained cell first)</label>
-          <div class="rangee"><button id="su-resoudre">Solve</button></div>
-          <div class="metriques" id="su-metriques"></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ===================== LABYRINTHE ===================== -->
-  <section class="panneau" id="onglet-labyrinthe">
-    <div class="scene">
-      <div class="carte">
-        <div class="bandeau">
-          <span class="badge pixel" id="la-badge-temps">Time t = 0</span>
-          <span class="badge pixel" id="la-badge-action">Ready</span>
-        </div>
-        <div class="labyrinthe" id="la-grille"></div>
-        <p class="info-fgh pixel" id="la-fgh">&nbsp;</p>
-        <div id="la-controles"></div>
-      </div>
-
-      <div class="colonne">
-        <div class="carte">
-          <h2>Maze</h2>
-          <div class="rangee"><button id="la-nouveau">New random maze</button></div>
-          <p class="legende">
-            <span class="pastille p-agent"></span> Mochi
-            <span class="pastille p-arrivee"></span> Goal
-            <span class="pastille p-obstacle"></span> Moving obstacle
-            <span class="pastille p-mur"></span> Wall
-          </p>
-          <p class="aide">Obstacles patrol back and forth on the dotted lanes. Mochi can move or wait.</p>
-        </div>
-        <div class="carte">
-          <h2>Algorithm</h2>
-          <div class="rangee">
-            <select id="la-algo" aria-label="Algorithm">
-              <option value="astar_manhattan">A* with Manhattan distance</option>
-              <option value="astar_euclid">A* with Euclidean distance</option>
-              <option value="bfs">BFS (uninformed)</option>
-            </select>
-            <button id="la-resoudre">Solve</button>
+        <div class="colonne">
+          <div class="carte">
+            <h2>Board</h2>
+            <div class="groupe">
+              <button class="choix actif" data-taille="3">8-Puzzle (3x3)</button>
+              <button class="choix" data-taille="4">15-Puzzle (4x4)</button>
+            </div>
+            <div class="rangee">
+              <label for="tq-difficulte">Shuffle level</label>
+              <select id="tq-difficulte">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="rangee">
+              <button id="tq-melanger">Shuffle</button>
+              <button id="tq-reset" class="secondaire">Reset to goal</button>
+            </div>
+            <div class="rangee">
+              <input id="tq-perso" type="text" placeholder="Custom: 1 2 3 4 5 6 7 8 0" aria-label="Custom board">
+              <button id="tq-appliquer" class="secondaire">Apply</button>
+            </div>
+            <p class="aide">Tip: click a tile next to the gap to move it yourself. Type numbers row by row, 0 is the
+              gap.</p>
           </div>
-          <div class="metriques" id="la-metriques"></div>
+
+          <div class="carte">
+            <h2>Algorithm</h2>
+            <div class="rangee">
+              <select id="tq-algo" aria-label="Algorithm">
+                <option value="astar_manhattan">A* with Manhattan distance</option>
+                <option value="astar_euclid">A* with Euclidean distance</option>
+                <option value="bfs">BFS (uninformed)</option>
+              </select>
+              <button id="tq-resoudre">Solve</button>
+            </div>
+            <div class="metriques" id="tq-metriques"></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===================== COMPARAISON + THEORIE ===================== -->
-  <section class="panneau" id="onglet-comparaison">
-    <div class="carte large">
-      <h2>Side-by-side comparison</h2>
-      <p>All algorithms run on exactly the same board, so the numbers are fair to compare. The board comes from the other tabs, so shuffle it there first.</p>
-      <div class="rangee">
-        <select id="cp-jeu" aria-label="Puzzle to compare">
-          <option value="taquin">Sliding puzzle (current board): A* Manhattan, A* Euclidean, BFS</option>
-          <option value="labyrinthe">Dynamic maze (current maze): A* Manhattan, A* Euclidean, BFS</option>
-          <option value="sudoku">Sudoku (current grid): MRV vs plain backtracking</option>
-        </select>
-        <button id="cp-lancer">Run comparison</button>
+    <!-- ===================== SUDOKU ===================== -->
+    <section class="panneau" id="onglet-sudoku">
+      <div class="scene">
+        <div class="carte">
+          <div class="bandeau">
+            <span class="badge pixel" id="su-badge-statut">Ready</span>
+            <span class="badge pixel" id="su-badge-action">Backtracking + MRV</span>
+          </div>
+          <div class="sudoku" id="su-grille"></div>
+          <div id="su-controles"></div>
+        </div>
+
+        <div class="colonne">
+          <div class="carte">
+            <h2>Grid</h2>
+            <div class="rangee">
+              <select id="su-exemple" aria-label="Example grid">
+                <option value="easy">Easy example</option>
+                <option value="medium">Medium example</option>
+                <option value="hard">Hard example</option>
+              </select>
+              <button id="su-charger" class="secondaire">Load</button>
+              <button id="su-vider" class="secondaire">Clear</button>
+            </div>
+            <p class="aide">Or type your own digits (1 to 9) straight into the grid.</p>
+          </div>
+          <div class="carte">
+            <h2>Strategy</h2>
+            <label class="case-a-cocher"><input type="checkbox" id="su-mrv" checked> Use the MRV heuristic (most
+              constrained cell first)</label>
+            <div class="rangee"><button id="su-resoudre">Solve</button></div>
+            <div class="metriques" id="su-metriques"></div>
+          </div>
+        </div>
       </div>
-      <div id="cp-resultat" class="resultat-comparaison"></div>
-    </div>
+    </section>
 
-    <div class="theorie">
-      <article class="carte">
-        <h2>1. State-space formalization</h2>
-        <div class="defile-x">
-        <table class="tableau">
-          <thead><tr><th>Puzzle</th><th>State</th><th>Actions</th><th>Goal</th></tr></thead>
-          <tbody>
-            <tr><td>Sliding puzzle</td><td>Tuple of n&times;n numbers, 0 is the gap</td><td>Slide a tile next to the gap into it (up to 4 moves)</td><td>1, 2, ..., n&times;n-1, 0</td></tr>
-            <tr><td>Dynamic maze</td><td>(row, column, time)</td><td>Up, Down, Left, Right or Wait</td><td>Reach the goal cell</td></tr>
-            <tr><td>Sudoku</td><td>Partially filled 9&times;9 grid</td><td>Write a digit in an empty cell</td><td>Full grid, no repeated digit in a row, column or box</td></tr>
-          </tbody>
-        </table>
+    <!-- ===================== LABYRINTHE ===================== -->
+    <section class="panneau" id="onglet-labyrinthe">
+      <div class="scene">
+        <div class="carte">
+          <div class="bandeau">
+            <span class="badge pixel" id="la-badge-temps">Time t = 0</span>
+            <span class="badge pixel" id="la-badge-action">Ready</span>
+          </div>
+          <div class="labyrinthe" id="la-grille"></div>
+          <p class="info-fgh pixel" id="la-fgh">&nbsp;</p>
+          <div id="la-controles"></div>
         </div>
-        <p>For the sliding puzzle and the maze every action costs 1, so g(n) is simply the number of moves made so far. The graph is the set of states joined by legal actions, and a solution is a path from the start state to the goal.</p>
-        <p>In the maze, time is part of the state because a cell that is free now may be blocked one step later.</p>
-      </article>
 
-      <article class="carte">
-        <h2>2. Algorithms and heuristics</h2>
-        <p><strong>A*</strong> always expands the node with the smallest f(n) = g(n) + h(n), where g(n) is the real cost from the start and h(n) estimates the cost still to go.</p>
-        <p><strong>Manhattan:</strong> h(n) = sum over tiles of |row - goal row| + |column - goal column|.</p>
-        <p><strong>Euclidean:</strong> h(n) = sum over tiles of sqrt((row - goal row)&sup2; + (column - goal column)&sup2;).</p>
-        <p><strong>BFS</strong> explores level by level with no heuristic. It behaves like A* with h(n) = 0.</p>
-        <p><strong>Backtracking with MRV</strong> (Sudoku) tries digits depth first and always picks the empty cell with the fewest possible digits, which cuts dead ends early.</p>
-      </article>
-
-      <article class="carte">
-        <h2>3. Admissibility</h2>
-        <p>A heuristic is admissible when it never overestimates the true remaining cost: h(n) &le; h*(n). With an admissible heuristic (and a consistent one, as here) A* returns an optimal solution.</p>
-        <p>A tile moves one square at a time, so it needs at least its Manhattan distance in moves. The straight-line distance is never longer than the L-shaped distance, so:</p>
-        <p class="formule">h_euclid &le; h_manhattan &le; h*</p>
-        <p>Both are admissible, so A* with either finds a shortest solution, like BFS. Manhattan is closer to the truth (it dominates), so it explores fewer nodes. That is what the comparison table shows.</p>
-        <p><strong>Solvability.</strong> Only half of all tile arrangements can reach the goal. Count the inversions (pairs of tiles in the wrong order, gap ignored). On a 3&times;3 board the puzzle is solvable when the count is even. On a 4&times;4 board it is solvable when inversions + the gap's row counted from the bottom (starting at 1) is odd. Every move keeps this parity, which is why it works.</p>
-      </article>
-
-      <article class="carte">
-        <h2>4. Combinatorial explosion</h2>
-        <div class="defile-x">
-        <table class="tableau">
-          <thead><tr><th>Puzzle</th><th>Reachable states</th><th>Longest optimal solution</th></tr></thead>
-          <tbody>
-            <tr><td>8-Puzzle</td><td>9!/2 = 181,440</td><td>31 moves</td></tr>
-            <tr><td>15-Puzzle</td><td>16!/2 &asymp; 1.05 &times; 10&sup1;&sup3;</td><td>80 moves</td></tr>
-            <tr><td>24-Puzzle (5x5)</td><td>25!/2 &asymp; 7.8 &times; 10&sup2;&sup4;</td><td>not fully known</td></tr>
-            <tr><td>Sudoku grids</td><td>&asymp; 6.67 &times; 10&sup2;&sup1; valid full grids</td><td>-</td></tr>
-          </tbody>
-        </table>
+        <div class="colonne">
+          <div class="carte">
+            <h2>Maze</h2>
+            <div class="rangee"><button id="la-nouveau">New random maze</button></div>
+            <p class="legende">
+              <span class="pastille p-agent"></span> Mochi
+              <span class="pastille p-arrivee"></span> Goal
+              <span class="pastille p-obstacle"></span> Moving obstacle
+              <span class="pastille p-mur"></span> Wall
+            </p>
+            <p class="aide">Obstacles patrol back and forth on the dotted lanes. Mochi can move or wait.</p>
+          </div>
+          <div class="carte">
+            <h2>Algorithm</h2>
+            <div class="rangee">
+              <select id="la-algo" aria-label="Algorithm">
+                <option value="astar_manhattan">A* with Manhattan distance</option>
+                <option value="astar_euclid">A* with Euclidean distance</option>
+                <option value="bfs">BFS (uninformed)</option>
+              </select>
+              <button id="la-resoudre">Solve</button>
+            </div>
+            <div class="metriques" id="la-metriques"></div>
+          </div>
         </div>
-        <p>BFS must store and visit almost every state up to the solution depth, so it works on the 8-Puzzle but stops on most 15-Puzzle boards. This app caps every search at 200,000 explored nodes and tells you when a run hit that cap. A good heuristic does not remove the explosion, it only pushes the limit further away.</p>
-      </article>
+      </div>
+    </section>
 
-      <article class="carte">
-        <h2>5. Energy versus performance (Green AI)</h2>
-        <p>The app measures time and peak memory, then estimates energy as power &times; time, assuming a 15 W processor. It is an estimate, not a wattmeter, but it ranks the algorithms correctly because energy follows computing time.</p>
-        <p>A smarter algorithm is also the greener one. A* explores far fewer nodes than BFS, so it saves time, memory and energy. The price is a slightly heavier computation per node, which is tiny compared with the nodes saved. BFS reaches the same answer by brute force and wastes energy on states that lead nowhere.</p>
-        <p>Fewer nodes does not always mean less time. MRV tries far fewer digits than plain backtracking, but at each step it scans every empty cell to find the most constrained one. On easy grids MRV wins clearly, while on some hard grids the extra work per node can cancel the gain. Always measure both sides: nodes saved and cost per node.</p>
-        <p>One run costs a few millijoules here, so it does not matter. Repeated millions of times on servers (route planning, logistics, game engines) the same ratio becomes a real electricity bill and a real carbon footprint. Choosing the right algorithm is the first and cheapest energy-saving step.</p>
-      </article>
+    <!-- ===================== COMPARAISON + THEORIE ===================== -->
+    <section class="panneau" id="onglet-comparaison">
+      <div class="carte large">
+        <h2>Comparaison côte à côte</h2>
+        <p>Les algorithmes tournent sur exactement la même grille, donc les chiffres sont comparables. La grille vient
+          des autres onglets : mélange-la d'abord là-bas.</p>
+        <div class="rangee">
+          <select id="cp-jeu" aria-label="Puzzle à comparer">
+            <option value="taquin">Taquin (grille actuelle) : A* Manhattan, A* euclidienne, BFS</option>
+            <option value="labyrinthe">Labyrinthe dynamique (actuel) : A* Manhattan, A* euclidienne, BFS</option>
+            <option value="sudoku">Sudoku (grille actuelle) : MRV contre backtracking simple</option>
+          </select>
+          <button id="cp-lancer">Lancer la comparaison</button>
+        </div>
+        <div id="cp-resultat" class="resultat-comparaison"></div>
+      </div>
 
-      <article class="carte">
-        <h2>6. Limits and social implications</h2>
-        <p><strong>Limits of the symbolic approach.</strong> It needs a complete, exact model of the problem written by a human. It is rigid: if the rules or the world change, the model must be rewritten. Search explodes when the space grows. Heuristics are hand-crafted and do not learn from experience.</p>
-        <p><strong>Strengths.</strong> Every step can be explained and checked, and the result is guaranteed optimal when the heuristic is admissible. This transparency matters when decisions affect people.</p>
-        <p><strong>Social implications.</strong> The same ideas plan routes for delivery robots, warehouse vehicles and navigation apps, where moving obstacles are people and cars. Planners must stay safe and explainable, and their energy cost should be weighed against the benefit. Automating such planning can also change jobs, so who benefits and who is affected deserves a discussion.</p>
-      </article>
-    </div>
-  </section>
+      <div class="theorie">
+        <article class="carte">
+          <h2>1. Modélisation</h2>
+          <div class="defile-x">
+            <table class="tableau">
+              <thead>
+                <tr>
+                  <th>Puzzle</th>
+                  <th>État</th>
+                  <th>Actions</th>
+                  <th>But</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Taquin</td>
+                  <td>n×n nombres (0 = vide)</td>
+                  <td>Glisser une tuile voisine</td>
+                  <td>1, 2, ..., 0</td>
+                </tr>
+                <tr>
+                  <td>Labyrinthe</td>
+                  <td>(ligne, colonne, temps)</td>
+                  <td>4 directions ou attendre</td>
+                  <td>Case d'arrivée</td>
+                </tr>
+                <tr>
+                  <td>Sudoku</td>
+                  <td>Grille 9×9 partielle</td>
+                  <td>Écrire un chiffre</td>
+                  <td>Grille pleine, sans doublon</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Chaque action coûte 1, donc g(n) = nombre de coups joués. Dans le labyrinthe, le temps fait partie de
+            l'état.</p>
+        </article>
 
-</main>
+        <article class="carte">
+          <h2>2. Algorithmes</h2>
+          <p><strong>A*</strong> explore le nœud de plus petit f(n) = g(n) + h(n).</p>
+          <p><strong>Manhattan :</strong> somme des |Δligne| + |Δcolonne|. <strong>Euclidienne :</strong> somme des
+            √(Δligne² + Δcolonne²).</p>
+          <p><strong>BFS</strong> = A* avec h(n) = 0 (aucune heuristique).</p>
+          <p><strong>Admissible :</strong> h ne surestime jamais le coût réel, donc A* est optimal.</p>
+          <p class="formule">h_euclid ≤ h_manhattan ≤ h*</p>
+          <p>Manhattan est plus proche du vrai coût : elle explore moins de nœuds.</p>
+          <p><strong>Résolubilité :</strong> 3×3 : inversions paires. 4×4 : inversions + ligne de la case vide (depuis
+            le bas) impair.</p>
+        </article>
 
-<footer class="pied">Made with plain Python and a lot of patience. Energy values are estimates.</footer>
+        <article class="carte">
+          <h2>3. Explosion combinatoire</h2>
+          <div class="defile-x">
+            <table class="tableau">
+              <thead>
+                <tr>
+                  <th>Puzzle</th>
+                  <th>États atteignables</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Taquin 8</td>
+                  <td>9!/2 = 181 440</td>
+                </tr>
+                <tr>
+                  <td>Taquin 15</td>
+                  <td>16!/2 ≈ 1,05 × 10<sup>13</sup></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>BFS réussit sur le taquin 8 mais s'arrête sur la plupart des taquins 15 (limite de 200 000 nœuds). Une
+            bonne heuristique repousse l'explosion, elle ne la supprime pas.</p>
+        </article>
 
-<script src="js/commun.js"></script>
-<script src="js/taquin.js"></script>
-<script src="js/sudoku.js"></script>
-<script src="js/labyrinthe.js"></script>
-<script src="js/comparaison.js"></script>
+        <article class="carte">
+          <h2>4. Énergie (Green AI)</h2>
+          <p>Énergie estimée = 15 W × temps de calcul (estimation, pas une mesure réelle).</p>
+          <p>A* explore bien moins de nœuds que BFS : il consomme moins de temps, de mémoire et d'énergie. Mais moins de
+            nœuds ne veut pas toujours dire moins de temps : il faut aussi regarder le coût par nœud (cas de MRV).</p>
+        </article>
+
+        <article class="carte">
+          <h2>5. Limites et implications sociales</h2>
+          <p><strong>Limites :</strong> modèle exact écrit à la main, règles rigides, explosion combinatoire, aucun
+            apprentissage.</p>
+          <p><strong>Atout :</strong> chaque étape est explicable, et la solution est optimale.</p>
+          <p><strong>Société :</strong> mêmes idées pour les robots de livraison et la navigation. Il faut garantir la
+            sécurité et peser le coût énergétique face au bénéfice.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">Made with plain Python and a lot of patience. Energy values are estimates.</footer>
+
+  <script src="js/commun.js"></script>
+  <script src="js/taquin.js"></script>
+  <script src="js/sudoku.js"></script>
+  <script src="js/labyrinthe.js"></script>
+  <script src="js/comparaison.js"></script>
 </body>
+
 </html>
