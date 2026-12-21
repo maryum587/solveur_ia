@@ -63,8 +63,6 @@
       corps.taille = t.taille; corps.etat = t.etat;
     } else if (jeu === "labyrinthe") {
       corps.labyrinthe = Labyrinthe.donnees();
-    } else {
-      corps.grille = Sudoku.grille();
     }
     $("#cp-lancer").disabled = true;
     $("#cp-resultat").innerHTML = '<p class="aide">Running the algorithms on the same puzzle. Hard boards can take a few seconds...</p>';

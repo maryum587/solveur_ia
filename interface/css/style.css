@@ -96,7 +96,7 @@ select { flex: 1; }
 .plateau { position: relative; width: min(100%, 420px); aspect-ratio: 1; margin: 0 auto; background: var(--rose-pale); border-radius: 22px; box-shadow: inset 0 2px 8px rgba(138, 82, 96, .12); transition: box-shadow .8s ease; }
 .tuile { position: absolute; left: 0; top: 0; padding: 4px; cursor: pointer; transition: transform .35s cubic-bezier(.3, .8, .3, 1); }
 .tuile-corps { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--sauge-pale); border: 2px solid var(--sauge); border-bottom-width: 5px; border-radius: 16px; font-family: var(--titre); font-weight: 600; color: var(--sauge-fonce); font-size: clamp(1.3rem, 6vw, 2.2rem); transition: background .8s ease, border-color .8s ease, color .8s ease; }
-.plateau.resolu, .sudoku.resolu, .labyrinthe.resolu { animation: lueur 2.4s ease-in-out 2; box-shadow: 0 0 0 4px rgba(217, 176, 178, .55), 0 0 36px 10px rgba(217, 176, 178, .75); }
+.plateau.resolu, .labyrinthe.resolu { animation: lueur 2.4s ease-in-out 2; box-shadow: 0 0 0 4px rgba(217, 176, 178, .55), 0 0 36px 10px rgba(217, 176, 178, .75); }
 .plateau.resolu .tuile-corps { background: #F5E3E3; border-color: var(--rose); color: var(--rose-fonce); }
 @keyframes lueur { 50% { box-shadow: 0 0 0 6px rgba(217, 176, 178, .35), 0 0 54px 18px rgba(217, 176, 178, .9); } }
 
@@ -114,18 +114,6 @@ select { flex: 1; }
 .metrique.large { grid-column: 1 / -1; }
 .vide { grid-column: 1 / -1; color: var(--douce); font-size: .92rem; margin: 0; }
 .note-metriques { grid-column: 1 / -1; font-size: .8rem; color: var(--douce); margin: 2px 0 0; }
-
-/* ===== Sudoku ===== */
-.sudoku { display: grid; grid-template-columns: repeat(9, 1fr); width: min(100%, 440px); aspect-ratio: 1; margin: 0 auto; border: 3px solid var(--sauge); border-radius: 18px; overflow: hidden; background: #fff; transition: box-shadow .8s; }
-.sudoku input { width: 100%; height: 100%; min-width: 0; text-align: center; border: 1px solid var(--bord); background: #fff; font-family: var(--titre); font-weight: 600; font-size: clamp(1rem, 4.4vw, 1.5rem); color: var(--rose-fonce); padding: 0; border-radius: 0; caret-color: var(--rose-fonce); }
-.sudoku input:focus { outline: none; background: var(--rose-pale); }
-.sudoku input.bloc-droit { border-right: 3px solid var(--sauge); }
-.sudoku input.bloc-bas { border-bottom: 3px solid var(--sauge); }
-.sudoku input.donnee { color: var(--encre); background: var(--fond); }
-.sudoku input.ia { color: var(--sauge-fonce); background: var(--sauge-pale); }
-.sudoku input.dernier { animation: pop .45s ease; background: var(--rose-pale); }
-@keyframes pop { 40% { transform: scale(1.25); } }
-.sudoku.resolu input.ia { background: #F5E3E3; color: var(--rose-fonce); transition: background .8s, color .8s; }
 
 /* ===== Labyrinthe ===== */
 .labyrinthe { position: relative; width: 100%; max-width: 600px; aspect-ratio: 12 / 10; margin: 0 auto; background: var(--surface); border: 3px solid var(--sauge); border-radius: 18px; overflow: hidden; display: grid; transition: box-shadow .8s; }

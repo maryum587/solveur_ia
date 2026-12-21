@@ -40,7 +40,6 @@
 
   <nav class="onglets" aria-label="Sections">
     <button class="onglet actif" data-onglet="taquin">Sliding puzzle</button>
-    <button class="onglet" data-onglet="sudoku">Sudoku</button>
     <button class="onglet" data-onglet="labyrinthe">Dynamic maze</button>
     <button class="onglet" data-onglet="comparaison">Compare and theory</button>
   </nav>
@@ -103,43 +102,6 @@
       </div>
     </section>
 
-    <!-- ===================== SUDOKU ===================== -->
-    <section class="panneau" id="onglet-sudoku">
-      <div class="scene">
-        <div class="carte">
-          <div class="bandeau">
-            <span class="badge pixel" id="su-badge-statut">Ready</span>
-            <span class="badge pixel" id="su-badge-action">Backtracking + MRV</span>
-          </div>
-          <div class="sudoku" id="su-grille"></div>
-          <div id="su-controles"></div>
-        </div>
-
-        <div class="colonne">
-          <div class="carte">
-            <h2>Grid</h2>
-            <div class="rangee">
-              <select id="su-exemple" aria-label="Example grid">
-                <option value="easy">Easy example</option>
-                <option value="medium">Medium example</option>
-                <option value="hard">Hard example</option>
-              </select>
-              <button id="su-charger" class="secondaire">Load</button>
-              <button id="su-vider" class="secondaire">Clear</button>
-            </div>
-            <p class="aide">Or type your own digits (1 to 9) straight into the grid.</p>
-          </div>
-          <div class="carte">
-            <h2>Strategy</h2>
-            <label class="case-a-cocher"><input type="checkbox" id="su-mrv" checked> Use the MRV heuristic (most
-              constrained cell first)</label>
-            <div class="rangee"><button id="su-resoudre">Solve</button></div>
-            <div class="metriques" id="su-metriques"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================== LABYRINTHE ===================== -->
     <section class="panneau" id="onglet-labyrinthe">
       <div class="scene">
@@ -191,107 +153,13 @@
           <select id="cp-jeu" aria-label="Puzzle à comparer">
             <option value="taquin">Taquin (grille actuelle) : A* Manhattan, A* euclidienne, BFS</option>
             <option value="labyrinthe">Labyrinthe dynamique (actuel) : A* Manhattan, A* euclidienne, BFS</option>
-            <option value="sudoku">Sudoku (grille actuelle) : MRV contre backtracking simple</option>
           </select>
           <button id="cp-lancer">Lancer la comparaison</button>
         </div>
         <div id="cp-resultat" class="resultat-comparaison"></div>
       </div>
 
-      <div class="theorie">
-        <article class="carte">
-          <h2>1. Modélisation</h2>
-          <div class="defile-x">
-            <table class="tableau">
-              <thead>
-                <tr>
-                  <th>Puzzle</th>
-                  <th>État</th>
-                  <th>Actions</th>
-                  <th>But</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Taquin</td>
-                  <td>n×n nombres (0 = vide)</td>
-                  <td>Glisser une tuile voisine</td>
-                  <td>1, 2, ..., 0</td>
-                </tr>
-                <tr>
-                  <td>Labyrinthe</td>
-                  <td>(ligne, colonne, temps)</td>
-                  <td>4 directions ou attendre</td>
-                  <td>Case d'arrivée</td>
-                </tr>
-                <tr>
-                  <td>Sudoku</td>
-                  <td>Grille 9×9 partielle</td>
-                  <td>Écrire un chiffre</td>
-                  <td>Grille pleine, sans doublon</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>Chaque action coûte 1, donc g(n) = nombre de coups joués. Dans le labyrinthe, le temps fait partie de
-            l'état.</p>
-        </article>
-
-        <article class="carte">
-          <h2>2. Algorithmes</h2>
-          <p><strong>A*</strong> explore le nœud de plus petit f(n) = g(n) + h(n).</p>
-          <p><strong>Manhattan :</strong> somme des |Δligne| + |Δcolonne|. <strong>Euclidienne :</strong> somme des
-            √(Δligne² + Δcolonne²).</p>
-          <p><strong>BFS</strong> = A* avec h(n) = 0 (aucune heuristique).</p>
-          <p><strong>Admissible :</strong> h ne surestime jamais le coût réel, donc A* est optimal.</p>
-          <p class="formule">h_euclid ≤ h_manhattan ≤ h*</p>
-          <p>Manhattan est plus proche du vrai coût : elle explore moins de nœuds.</p>
-          <p><strong>Résolubilité :</strong> 3×3 : inversions paires. 4×4 : inversions + ligne de la case vide (depuis
-            le bas) impair.</p>
-        </article>
-
-        <article class="carte">
-          <h2>3. Explosion combinatoire</h2>
-          <div class="defile-x">
-            <table class="tableau">
-              <thead>
-                <tr>
-                  <th>Puzzle</th>
-                  <th>États atteignables</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Taquin 8</td>
-                  <td>9!/2 = 181 440</td>
-                </tr>
-                <tr>
-                  <td>Taquin 15</td>
-                  <td>16!/2 ≈ 1,05 × 10<sup>13</sup></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p>BFS réussit sur le taquin 8 mais s'arrête sur la plupart des taquins 15 (limite de 200 000 nœuds). Une
-            bonne heuristique repousse l'explosion, elle ne la supprime pas.</p>
-        </article>
-
-        <article class="carte">
-          <h2>4. Énergie (Green AI)</h2>
-          <p>Énergie estimée = 15 W × temps de calcul (estimation, pas une mesure réelle).</p>
-          <p>A* explore bien moins de nœuds que BFS : il consomme moins de temps, de mémoire et d'énergie. Mais moins de
-            nœuds ne veut pas toujours dire moins de temps : il faut aussi regarder le coût par nœud (cas de MRV).</p>
-        </article>
-
-        <article class="carte">
-          <h2>5. Limites et implications sociales</h2>
-          <p><strong>Limites :</strong> modèle exact écrit à la main, règles rigides, explosion combinatoire, aucun
-            apprentissage.</p>
-          <p><strong>Atout :</strong> chaque étape est explicable, et la solution est optimale.</p>
-          <p><strong>Société :</strong> mêmes idées pour les robots de livraison et la navigation. Il faut garantir la
-            sécurité et peser le coût énergétique face au bénéfice.</p>
-        </article>
-      </div>
+      
     </section>
 
   </main>
@@ -300,7 +168,6 @@
 
   <script src="js/commun.js"></script>
   <script src="js/taquin.js"></script>
-  <script src="js/sudoku.js"></script>
   <script src="js/labyrinthe.js"></script>
   <script src="js/comparaison.js"></script>
 </body>

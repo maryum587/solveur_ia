@@ -27,8 +27,8 @@ def reconstruire_chemin(parents, etat_final):
     parents[etat] = (action_utilisee, etat_precedent)
     Retourne (liste_des_etats, liste_des_actions) dans l'ordre départ -> but.
     """
-    etats = []                              # états du chemin (à l'envers pour l'instant)
-    actions = []                            # actions du chemin (à l'envers aussi)
+    etats = []                              # pour stocker les états du chemin.
+    actions = []                            # pour stocker les actions effectuées.
     etat = etat_final                       # on part de la fin
     while etat is not None:                 # le départ a pour parent None
         action, precedent = parents[etat]   # on lit comment on est arrivé ici

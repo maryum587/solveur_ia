@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
-from moteur import taquin, sudoku, labyrinthe
+from moteur import taquin, labyrinthe
 
 
 def test_resolubilite():
@@ -49,19 +49,6 @@ def test_astar_explore_moins_que_bfs():
     n_astar = taquin.resoudre(etat, 3, "astar_manhattan")["noeuds"]
     n_bfs = taquin.resoudre(etat, 3, "bfs")["noeuds"]
     assert n_astar <= n_bfs
-
-
-def test_sudoku():
-    for niveau in ("easy", "medium", "hard"):
-        grille = sudoku.exemple(niveau)
-        assert sudoku.grille_valide(grille)
-        r = sudoku.resoudre(grille, True)
-        assert r["resolu"]
-        for ligne in r["grille"]:                           # chaque ligne contient 1..9
-            assert sorted(ligne) == list(range(1, 10))
-    mauvaise = sudoku.exemple("easy")
-    mauvaise[0][2] = 5                                      # deux 5 dans la première ligne
-    assert not sudoku.grille_valide(mauvaise)
 
 
 def test_labyrinthe():

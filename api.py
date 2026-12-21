@@ -6,7 +6,7 @@ envoyé par l'interface) et retourne un dictionnaire (la réponse JSON).
 Aucune logique de jeu ici : on appelle simplement le moteur et on mesure.
 """
 
-from moteur import taquin, sudoku, labyrinthe
+from moteur import taquin, labyrinthe
 from moteur.metriques import mesurer
 
 NOMS_ALGOS = {
@@ -53,22 +53,6 @@ def taquin_resoudre(d):
     return resultat
 
 
-# ----------------------------- SUDOKU -----------------------------
-
-def sudoku_exemple(d):
-    return {"grille": sudoku.exemple(d["niveau"])}
-
-
-def sudoku_resoudre(d):
-    grille = d["grille"]
-    if not sudoku.grille_valide(grille):
-        return {"ok": False, "message": "Invalid grid: a digit is repeated in a row, column or box."}
-    resultat, metriques = mesurer(lambda: sudoku.resoudre(grille, bool(d.get("mrv", True))))
-    resultat.update(metriques)
-    resultat["ok"] = True
-    return resultat
-
-
 # ----------------------------- LABYRINTHE -----------------------------
 
 def labyrinthe_nouveau(d):
@@ -87,15 +71,6 @@ def labyrinthe_resoudre(d):
 def comparer(d):
     """Lance les 3 algorithmes sur LE MÊME problème et renvoie un tableau de résultats."""
     lignes = []
-    if d["jeu"] == "sudoku":
-        grille = d["grille"]
-        if not sudoku.grille_valide(grille):
-            return {"ok": False, "message": "Invalid grid: a digit is repeated in a row, column or box."}
-        for nom, mrv in [("Backtracking + MRV", True), ("Plain backtracking", False)]:
-            r, m = mesurer(lambda: sudoku.resoudre(grille, mrv))
-            lignes.append(_ligne(nom, r, m))
-        return {"ok": True, "lignes": lignes, "unite": "cells filled"}
-
     for algo in ["astar_manhattan", "astar_euclid", "bfs"]:
         if d["jeu"] == "taquin":
             n, etat = int(d["taille"]), tuple(d["etat"])
@@ -122,8 +97,6 @@ ROUTES = {
     "/api/taquin/nouveau": taquin_nouveau,
     "/api/taquin/verifier": taquin_verifier,
     "/api/taquin/resoudre": taquin_resoudre,
-    "/api/sudoku/exemple": sudoku_exemple,
-    "/api/sudoku/resoudre": sudoku_resoudre,
     "/api/labyrinthe/nouveau": labyrinthe_nouveau,
     "/api/labyrinthe/resoudre": labyrinthe_resoudre,
     "/api/comparer": comparer,
