@@ -1,4 +1,4 @@
-# Mochi's Puzzle Garden — Solveur de casse-têtes (A*, BFS, Backtracking)
+# Mochi's Puzzle Garden — Solveur de casse-têtes (A*, BFS)
 
 Mini-projet « Fondements de l'IA » — Sujet 4 : solveur de jeux de logique
 (Taquin 8/15, Labyrinthe dynamique), avec volet éthique « Green AI ».
